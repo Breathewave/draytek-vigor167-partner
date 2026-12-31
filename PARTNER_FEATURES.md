@@ -94,7 +94,7 @@ die CLI-Tabelle von `draybox` registriert sind. „Partnersperre“ = Befehl pr�
 | `exec param set -h\|-c\|-m\|-p\|-o\|-i\|-f\|-t` | Factory-Parameter: Country Code, **MAC**, PNUM, ONUM, ICID, Feature-Bits, **Force-Telnet** – „The MAC setting takes effect after reboot router!“ |
 | `exec model PNUM/ONUM/ICID <v>` / `exec model [cmd\|?]` / `CLEAR_ALL` | Modellanpassungswerte (PNUM/ONUM/ICID, Annex-Bits) setzen; `CLEAR_ALL` leert alle Settings |
 
-### 3.2 WAN / DSL (die „Vigor-165-Starkstelle“)
+### 3.2 WAN / DSL (die „Vigor-165-Stärken“)
 
 | Befehl | Beschreibung |
 |---|---|
@@ -173,7 +173,7 @@ die CLI-Tabelle von `draybox` registriert sind. „Partnersperre“ = Befehl pr�
 
 ## 5. Was der Vigor 167 damit (wie der 165) kann
 
-Die für den 165 typischen „hervorragenden Eigenschaften“, die hier ebenfalls
+Die für den 165 typischen „hervorragenden Stärken“, die hier ebenfalls
 freigeschaltet bzw. gesteuert werden:
 
 1. **VDSL2-Optimierung**: `dsl_35b_enhance` + `dsl_35b_target` → volle
