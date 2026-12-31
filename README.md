@@ -12,6 +12,9 @@ Dieses Repo enthält ein Rekonstruktions-Tool und die vollständige Dokumentatio
 des versteckten **Partner-Modus** der DrayTek Vigor 167 Firmware (v5.4.0),
 herausgearbeitet durch statische Analyse der Firmware-Binaries.
 
+> **Hinweis:** Der Vigor 167 ist primär ein **VDSL2-Modem** (Bridge-Betrieb),
+> das optional per `exec operation_mode 1` auch als Router laufen kann.
+
 ### Inhalt
 
 | Datei | Beschreibung |
@@ -40,7 +43,7 @@ Befehl auf dem Gerät:
 Format der MAC: `AA:BB:CC:DD:EE:FF` oder `AABBCCDDEEFF`.
 Nur Python 3 (Standard-Bibliothek, keine Abhängigkeiten) erforderlich.
 
-### Aktivierung auf dem Router
+### Aktivierung am Gerät
 
 ```
 exec partner <Passwort>     # Partner-Modus aktivieren
@@ -93,6 +96,9 @@ This repository contains a reconstructed tool and full documentation of the
 hidden **partner mode** in the DrayTek Vigor 167 firmware (v5.4.0), derived
 from static analysis of the firmware binaries.
 
+> **Note:** The Vigor 167 is primarily a **VDSL2 modem** (bridge operation),
+> optionally running as a router via `exec operation_mode 1`.
+
 ### Contents
 
 | File | Description |
@@ -122,7 +128,7 @@ Command on the device:
 MAC format: `AA:BB:CC:DD:EE:FF` or `AABBCCDDEEFF`.
 Requires only Python 3 (standard library, no dependencies).
 
-### Enabling on the router
+### Enabling on the device
 
 ```
 exec partner <password>      # enter partner mode

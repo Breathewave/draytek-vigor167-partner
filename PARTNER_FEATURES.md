@@ -3,6 +3,11 @@
 > Firmware v5.4.0 (aus `v167_5.4.0.all` extrahiert, Rootfs unter `v540/rootfs/`).
 > Alle Angaben stammen aus der statischen Analyse von `usr/etc/lib/libfeeds.so.1.0.0`
 > und dem Kernel-Modul `lib/modules/iobank.ko` (Disassemblies in `analysis/`).
+>
+> **Gerätetyp:** Der Vigor 167 ist ein **VDSL2-Modem** – er kann über
+> `exec operation_mode` als Bridge (empfohlen) oder mit integrierter
+> Routing-Funktion betrieben werden. Die Bezeichnung „Router“ in der
+> Firmware (z. B. `router_mode_show`) bezieht sich auf diesen Modus.
 
 ---
 
@@ -31,7 +36,7 @@ gesetzt, der den Modus persistiert).
 
 Das 8-stellige Passwort wird aus der **Werk-MAC-Adresse** berechnet, die im
 NAND-Flash-Loader-Bereich gespeichert ist (`iobank.ko`, Puffer
-`iobank_buf+0xfef8`). Das ist die MAC, die auf dem **Aufkleber** des Routers
+`iobank_buf+0xfef8`). Das ist die MAC, die auf dem **Aufkleber** des Geräts
 steht (DrayTek-Präfix `00:1D:AA:…`), im Web-UI sichtbar unter **Status → WAN**
 ("MAC Address"). *Nicht* die LAN-Brücken-MAC (`br0`). Falls die WAN-MAC nicht
 funktioniert: mit der LAN-MAC erneut berechnen (das Tool macht beides).
@@ -85,7 +90,7 @@ die CLI-Tabelle von `draybox` registriert sind. „Partnersperre“ = Befehl pr�
 | `exec mode` | Zeigt aktuellen Modus: `normal` / `partner` / `testing` |
 | `exec bi_mode on\|off\|show` | **BI-Modus** (Boot-Interface / persistenter Partner-Zugriff) setzen – überlebt Neustarts |
 | `exec bi_test start\|stop` | BI-Testmodus starten/stoppen (`/tmp/bi_test_enable`) |
-| `exec telnet enable\|disable` | Telnet-Zugang zum Router an/abschalten |
+| `exec telnet enable\|disable` | Telnet-Zugang zum Gerät an/abschalten |
 | `exec Reboot_system <0\|…>` | Neustart anstoßen (auch ohne Reboot: `exec noreboot`) |
 | `exec reboot` / mit `default` | Neustart mit bzw. auf Werks-Einstellungen (bestätigt) |
 | `exec reboot_c` | Neustart mit aktueller Konfiguration (ohne Frage) |
@@ -146,7 +151,7 @@ die CLI-Tabelle von `draybox` registriert sind. „Partnersperre“ = Befehl pr�
 | `exec tr069 log show` | TR-069-Log anzeigen |
 | `exec myvigor_key show\|exchange\|generate <64 hex>\|write <64 hex>` | **MyVigor** Remote-Zugangs-Schlüssel anzeigen/aus tauschen/generieren |
 | `exec myvigor_server <host\|0>` | MyVigor-Server setzen/entfernen |
-| `exec operation_mode <mode>` / `operation_mode router_mode_show <0\|1>` | Betriebsmodus (Router/Bridge/…) setzen, Router-Modus anzeigen |
+| `exec operation_mode <0\|1>` | **Gerätemodus wechseln: 0 = Modem (Bridge), 1 = Router** – Neustart danach nötig („CPE is rebooting!“); `operation_mode router_mode_show <0\|1>` zeigt/aktiviert die Router-Funktionsanzeige (nur im Modem-Modus setzbar) |
 
 ### 3.6 Konfigurations-System (intern, ohne Partnersperre nutzbar)
 
@@ -164,7 +169,7 @@ die CLI-Tabelle von `draybox` registriert sind. „Partnersperre“ = Befehl pr�
 - **Web-UI**: `http://192.168.1.1` – mit Partner-Modus ist die
   Authentifizierung für neue Sessions umgangen (Anmerkung: der Modus hält nur
   bis zum Neustart, außer `exec bi_mode on`).
-- **Telnet**: `exec telnet enable` (im Partner-Modus) → `telnet <router-ip>` mit
+- **Telnet**: `exec telnet enable` (im Partner-Modus) → `telnet <geräte-ip>` mit
   `root`/leer bzw. `admin` – danach `draybox` (die CLI-Shell mit allen
   `exec …`-Befehlen). Alternativ `exec param set -t 1` erzwingt Telnet
   persistent.
@@ -182,7 +187,7 @@ freigeschaltet bzw. gesteuert werden:
    VDSL2-only, Annex-B/loopt-hru-Fallback.
 3. **VLAN-Handling** (`wan_tag_off`) → korrekte/entfernte ISP-VLans.
 4. **LAN-Port-Pinning** (`lan_speed`) → saubere 1G-Binds.
-5. **OAM** (`dot3ah_oam`, `y1731`) → ISP-Diagnose vom Router aus.
+5. **OAM** (`dot3ah_oam`, `y1731`) → ISP-Diagnose vom Gerät aus.
 6. **Remote-Fernwartung** (MyVigor + TR-069) + **Telnet**.
 7. **MAC/SNO/CC-Override** (`setmac`, `setsno`, `setcc`, `param`) →
    Betriebsnummern-/Länderspezifika korrigieren.
